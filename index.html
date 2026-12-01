@@ -62,6 +62,7 @@ header{position:sticky;top:0;z-index:40;height:var(--header);background:var(--pa
 @media(hover:hover){.journey a:hover{color:var(--rice)}}
 .journey a:focus-visible{outline:2px solid var(--rust-soft);outline-offset:3px}
 .topnav{display:none}
+.course-switch>*{font-size:12px;font-weight:700;text-decoration:none}
 
 /* pages */
 .page{display:none;padding:24px 0 calc(var(--nav) + 40px + env(safe-area-inset-bottom))}
@@ -463,6 +464,7 @@ button:active,a.copy:active{transform:translateY(1px)}
  <nav class="topnav" aria-label="主選單">
   <button data-page="home">首頁</button><button data-page="route">課程</button><button data-page="tips">十招</button><button data-page="terms">AI 名詞</button><button data-page="prompts">提示詞</button>
  </nav>
+ <nav class="journey course-switch" aria-label="切換課程"><span class="on" aria-current="page">AI</span><a href="election/">選戰</a></nav>
 </div></header>
 <main class="wrap">
  <section class="page" id="page-home" aria-label="首頁"></section>

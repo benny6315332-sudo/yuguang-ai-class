@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<title>選戰 90 天</title>
+<meta name="theme-color" content="#eae9e3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 版面：沿用老師課程手札的樣式（紙色底、墨色線、鏽色重點、DM Mono 數字），封面放一顆圈選章 */
+:root{
+ --paper:#eae9e3;--card:#f4f3ee;--ink:#202521;--muted:#5c645e;--line:#c3c8bf;
+ --green:#4f6453;--rust:#9a5531;--rust-tint:#efe1d6;--rust-soft:#e39a71;
+ --on-ink:#f4f3ee;--on-ink-muted:#a9b1aa;--tile:#dddcd3;
+ --header:56px;--nav:64px;
+ --mono:'DM Mono',ui-monospace,monospace;--sans:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif;
+ --ease:cubic-bezier(.16,1,.3,1);
+ color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+::selection{background:var(--rust);color:#fff}
+:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;letter-spacing:-.02em;text-wrap:balance}
+.dot{color:var(--rust)}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:50;background:var(--paper)}
+.topline{height:4px;background:var(--ink)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;height:var(--header);background:var(--paper);border-bottom:1px solid var(--ink)}
+.head{height:100%;display:flex;align-items:center;gap:12px}
+.brand{font-weight:900;font-size:16px;letter-spacing:.02em;white-space:nowrap;text-decoration:none}
+.when{font-size:12px;color:var(--muted)}
+.topnav{display:none}
+
+/* pages */
+.page{display:none;padding:24px 0 calc(var(--nav) + 40px + env(safe-area-inset-bottom,0px))}
+.page.active{display:block;animation:enter .25s var(--ease)}
+@keyframes enter{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pagehead{margin:0 0 22px}
+.pagehead h1{font-size:30px;line-height:1.25;font-weight:900}
+.pagehead p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+/* cover */
+.cover{position:relative;overflow:hidden;background:var(--ink);color:var(--on-ink);margin:-24px calc(-1 * max(18px,env(safe-area-inset-left,0px))) 0;padding:56px max(18px,env(safe-area-inset-left,0px)) 28px;min-height:clamp(360px,58svh,520px);display:flex;align-items:flex-end}
+.cover .stamp{position:absolute;right:-28px;top:26px;width:min(56vw,280px);height:auto;color:var(--rust-soft);opacity:.9;transform:rotate(-10deg)}
+.cover .kicker{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--on-ink-muted)}
+.cover .kicker:after{content:"";flex:1;height:1px;background:rgba(244,243,238,.35)}
+.cover h1{font-size:clamp(34px,9vw,58px);line-height:1.12;font-weight:900;letter-spacing:.01em;position:relative}
+.cover .sub{margin:12px 0 0;font-size:15px;font-weight:700;letter-spacing:.06em;position:relative}
+.cover .sub .dot{color:var(--rust-soft)}
+.cover button{position:relative;margin-top:18px;min-height:44px;padding:0 18px;border:1px solid rgba(244,243,238,.6);background:none;color:var(--on-ink);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:background .2s var(--ease),color .2s var(--ease)}
+.cover button:hover,.cover button:focus-visible{background:var(--on-ink);color:var(--ink)}
+
+/* lead */
+.lead{padding:26px 0 4px}
+.lead h2{font-size:26px;line-height:1.4;font-weight:900}
+.lead h2 .num{font-size:40px;font-weight:500;color:var(--rust);letter-spacing:-.04em}
+.lead p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.lead .state{font-size:13px;font-weight:700;color:var(--rust);margin-bottom:4px}
+.meter{height:4px;background:var(--line);margin:14px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--green);transition:width .25s var(--ease)}
+.clock{font:500 40px/1 var(--mono);letter-spacing:-.04em;color:var(--rust);font-variant-numeric:tabular-nums}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 16px;border:1px solid var(--ink);background:transparent;font-size:15px;font-weight:700;transition:background .15s,color .15s,border-color .15s}
+.btn.dark{background:var(--ink);color:var(--on-ink)}
+.btn.ghost{border-color:var(--line)}
+@media(hover:hover){.btn.dark:hover{background:#3a423c}.btn.ghost:hover{border-color:var(--ink)}}
+.btnrow{display:flex;gap:8px;margin-top:16px}.btnrow .btn{flex:1}
+
+/* sections */
+.section{margin-top:36px}
+.section>h2{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;padding-bottom:8px;border-bottom:1px solid var(--ink);display:flex;align-items:baseline;gap:8px}
+.dmeta{font-size:12px;font-weight:700;color:var(--muted)}
+.rule{padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rule b{display:block;font-size:13px;color:var(--muted)}
+
+.hourrow{display:grid;grid-template-columns:64px 1fr 18px;gap:14px;align-items:center;padding:14px 0;border:0;border-bottom:1px solid var(--line);width:100%;background:none;text-align:left}
+.hourrow .blk{width:64px;height:80px;background:var(--tile);display:grid;place-items:center;font:500 30px var(--mono);color:var(--rust)}
+.hourrow h3{font-size:18px;line-height:1.4;margin:2px 0}
+.hourrow p{margin:0;font-size:13px;color:var(--muted)}
+.hourrow .ico{color:var(--muted)}
+@media(hover:hover){.hourrow:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
+
+/* route */
+.tabs{position:sticky;top:calc(var(--header) + env(safe-area-inset-top,0px));z-index:20;background:var(--paper);margin:-24px calc(-1 * max(18px,env(safe-area-inset-left,0px))) 0;padding:10px max(18px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:5px;border-radius:999px;background:var(--tile)}
+.seg-thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:999px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.06);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.seg button{position:relative;z-index:1;min-height:48px;background:none;border:0;border-radius:999px;color:var(--muted);font-size:14px;font-weight:700}
+.seg button span{display:block;font:500 11px var(--mono);font-variant-numeric:tabular-nums}
+.seg button[aria-selected=true]{color:var(--ink)}
+.seghead{background:var(--ink);color:var(--on-ink);margin:24px calc(-1 * max(18px,env(safe-area-inset-left,0px))) 0;padding:22px max(18px,env(safe-area-inset-left,0px)) 20px}
+.seghead .dmeta{color:var(--on-ink-muted)}
+.seghead h2{font-size:26px;line-height:1.35;font-weight:900;margin-top:2px}
+.daydesc{margin:16px 0 0;color:var(--muted);font-size:14px}
+.timeline{margin:18px 0 0;list-style:none;padding:0;border-top:1px solid var(--ink)}
+.stop{display:grid;grid-template-columns:54px 1fr;gap:12px;padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.stime{padding-top:2px}
+.stime b{display:block;font-size:17px;line-height:1.2;font-weight:500}
+.stime span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.stop.done .sbody,.stop.done .stime{opacity:.55}
+.stop.done h3{text-decoration:line-through;text-decoration-thickness:1px}
+.stop.now .stime b{color:var(--rust)}
+.sbody h3{font-size:18px;line-height:1.45;margin-bottom:6px}
+.detail{margin:8px 0 0;font-size:14px;line-height:1.8;color:#4d554f}
+.mlist{margin:10px 0 0;padding:0;list-style:none;border-top:1px dashed var(--line)}
+.mlist li{padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.75}
+.mlist b{display:block;font-size:12px;color:var(--muted)}
+.alert{margin-top:10px;background:#e2e0d6;padding:9px 11px;font-size:13px;line-height:1.75;display:flex;gap:8px}
+.alert .ico{margin-top:3px;width:16px;height:16px}
+.act{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--green);padding:0 6px;margin-right:6px;vertical-align:2px}
+.act.demo{background:var(--ink)}
+.act.brk{background:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;background:var(--rust);color:#fff;margin:0 0 6px}
+.chk{display:inline-flex;align-items:center;gap:6px;margin-top:12px;min-height:40px;padding:0 12px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:700;color:var(--muted)}
+.chk .bu{width:20px;height:20px}
+.stop.done .chk{border-color:var(--rust);color:var(--rust)}
+.tolink{display:inline-flex;align-items:center;gap:6px;margin:12px 8px 0 0;min-height:40px;padding:0 12px;border:1px solid var(--ink);background:transparent;font-size:13px;font-weight:700}
+@media(hover:hover){.tolink:hover{background:var(--ink);color:var(--on-ink)}}
+
+/* chart */
+.chart{margin-top:14px;background:var(--card);border:1px solid var(--line);padding:14px}
+.chart h4{margin:0 0 10px;font-size:14px}
+.bar{display:grid;grid-template-columns:6.6em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+.bar .track{height:16px;background:var(--tile)}
+.bar .fill{display:block;height:100%;background:var(--ink)}
+.bar .val{text-align:right}
+.bar small{grid-column:2 / 4;color:var(--muted);font-size:11.5px;margin-top:-6px}
+.axis{display:grid;grid-template-columns:6.6em minmax(0,1fr) 3.4em;gap:10px;font:500 11px var(--mono);color:var(--muted)}
+.axis div{display:flex;justify-content:space-between}
+.chart figcaption{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* tools */
+.tool{margin-top:14px}
+.form{border:1px solid var(--ink);background:var(--card);padding:16px}
+.fl{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.dim{padding:12px 0;border-bottom:1px solid var(--line)}
+.dim:last-child{border-bottom:0}
+.dimrow{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;gap:12px;align-items:center}
+.dimrow output{text-align:right;font:500 17px var(--mono)}
+input[type=range]{width:100%;accent-color:var(--rust)}
+.read{margin-top:6px;background:var(--rust-tint);padding:7px 10px;font-size:14px}
+.field{display:block;width:100%;background:#fff;border:1px solid var(--line);padding:10px 11px;border-radius:0;font-size:16px;outline:0}
+.field:focus{border-color:var(--rust);box-shadow:0 0 0 3px var(--rust-tint)}
+.help{font-size:13px;color:var(--muted);margin:10px 0 0}
+.pal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.sw{display:flex;flex-direction:column;gap:4px;background:none;border:0;padding:0;text-align:left}
+.sw i{display:block;aspect-ratio:3/4;border:1px solid var(--line)}
+.sw span{font:500 10px var(--mono);overflow-wrap:anywhere;line-height:1.3}
+.picrow{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+.picrow img{width:96px;border:1px solid var(--line);display:block}
+.wk{display:grid;grid-template-columns:2.2em 7.2em minmax(0,1fr);gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wk .d{font:500 17px var(--mono);color:var(--rust);text-align:center}
+.wk .mv{grid-column:2 / 4}
+.wk .field{padding:8px 9px;font-size:15px}
+@media(min-width:620px){.wk{grid-template-columns:2.2em 8em minmax(0,1fr) 10em}.wk .mv{grid-column:auto}}
+
+/* bottom nav */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:45;height:calc(var(--nav) + env(safe-area-inset-bottom,0px));padding:0 max(0px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr)}
+.bnav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:var(--muted)}
+.bnav .ico{width:26px;height:26px;stroke-width:2.1}
+.bnav button.active{color:var(--rust)}
+
+footer{border-top:1px solid var(--ink);padding:22px 0 calc(var(--nav) + 30px + env(safe-area-inset-bottom,0px))}
+.src{font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+.src a{text-decoration:underline;text-underline-offset:3px}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom,0px));z-index:120;background:var(--ink);color:#fff;padding:12px 16px;font-size:14px;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease);max-width:420px;margin:0 auto}
+.toast.show{opacity:1;transform:none}
+
+@media(min-width:860px){
+ :root{--header:64px}
+ .wrap{padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px))}
+ header .wrap{max-width:1040px}
+ .when{margin-left:16px}
+ .topnav{display:flex;margin-left:auto;height:100%}
+ .topnav button{background:none;border:0;padding:0 16px;font-size:14px;font-weight:700;color:var(--muted);position:relative}
+ .topnav button:hover,.topnav button.active{color:var(--ink)}
+ .topnav button.active:after{content:'';position:absolute;left:16px;right:16px;bottom:-1px;height:3px;background:var(--rust)}
+ .bnav{display:none}
+ .page{padding-bottom:64px}
+ footer{padding-bottom:36px}
+ .cover,.tabs,.seghead{margin-left:-28px;margin-right:-28px;padding-left:32px;padding-right:32px}
+ .cover h1{font-size:64px}
+ .stop{grid-template-columns:72px 1fr;gap:16px}
+ .toast{bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}.seg-thumb,.meter i,.toast{transition:none}}
+
+.journey{flex:none;margin-left:auto;display:flex;align-items:center;padding:3px;border-radius:17px;background:var(--ink)}
+.journey>*{position:relative;display:grid;place-items:center;width:43px;height:28px;border-radius:14px;color:#8f978f;font-size:12px;font-weight:700;text-decoration:none;transition:background .15s,color .15s}
+.journey>*:before{content:"";position:absolute;inset:-8px -1.5px}
+.journey .on{background:#ebe8df;color:var(--ink)}
+@media(hover:hover){.journey a:hover{color:#ebe8df}}
+.journey a:focus-visible{outline:2px solid var(--rust-soft);outline-offset:3px}
+@media(min-width:860px){.journey{margin-left:20px}}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-tool" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+ <symbol id="i-bu" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18.6 9.5v21M19.8 18.6l7.2 4.2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="topline"></div>
+<header><div class="wrap head">
+ <a class="brand" href="#home" data-go="home">選戰 90 天<span class="dot">.</span></a>
+ <span class="when num">3 HOURS</span>
+ <nav class="topnav" aria-label="主選單"><button data-page="home">首頁</button><button data-page="route">課程</button><button data-page="tools">工具</button></nav>
+ <nav class="journey" aria-label="切換課程"><a href="../">AI</a><span class="on" aria-current="page">選戰</span></nav>
+</div></header>
+<main class="wrap">
+ <section class="page" id="page-home" aria-label="首頁"></section>
+ <section class="page" id="page-route" aria-label="課程"></section>
+ <section class="page" id="page-tools" aria-label="工具"></section>
+</main>
+<footer><div class="wrap"><p class="src">資料整理到 2026/12/1：
+ <a href="https://udn.com/news/story/123296/9909776" target="_blank" rel="noopener">聯合報｜蘇蘅：當Threads進化成選戰核心戰場</a>、
+ <a href="https://www.qsearch.cc/blog/2026/08/taiwan-election-social-listening-framework/" target="_blank" rel="noopener">QSearch：社群討論結構的四個維度</a>、
+ <a href="https://www.qsearch.cc/blog/2026/10/shen-boyang-yangliu-social-volume/" target="_blank" rel="noopener">QSearch：拆解 17 萬筆社群聲量</a>、
+ <a href="https://udn.com/vote2026/story/125082/9908208" target="_blank" rel="noopener">聯合報：AI演算選戰攻略成未來主流？</a>、
+ <a href="https://www.cna.com.tw/news/aipl/202610110013.aspx" target="_blank" rel="noopener">中央社：選戰視覺拚創意</a>、
+ <a href="https://www.chinatimes.com/newspapers/20260522000712-260107" target="_blank" rel="noopener">中國時報：台南議員競選看板拚色計</a>。</p></div></footer>
+<nav class="bnav" aria-label="手機導覽">
+ <button data-page="home"><svg class="ico"><use href="#i-home"/></svg>首頁</button>
+ <button data-page="route"><svg class="ico"><use href="#i-clock"/></svg>課程</button>
+ <button data-page="tools"><svg class="ico"><use href="#i-tool"/></svg>工具</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+const KEY='election-media-class-v1';
+const I=(id,cls='ico')=>`<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const CHART=`<figure class="chart" role="img" aria-label="Threads 占比：沈伯洋 58.5%、蔣萬安 34.7%、蘇巧慧 28.5%、李四川 19.2%" style="margin-left:0;margin-right:0">
+ <h4>雙北四位候選人，有多少討論在 Threads？</h4>
+ <div class="axis"><span></span><div><span>0%</span><span>50%</span><span>100%</span></div><span></span></div>
+ <div class="bar"><span>沈伯洋（台北）</span><span class="track"><span class="fill" style="width:58.5%"></span></span><span class="val num">58.5%</span><small>最常被討論的地方：Threads</small></div>
+ <div class="bar"><span>蔣萬安（台北）</span><span class="track"><span class="fill" style="width:34.7%"></span></span><span class="val num">34.7%</span><small>最常被討論的地方：新聞 38.9%</small></div>
+ <div class="bar"><span>蘇巧慧（新北）</span><span class="track"><span class="fill" style="width:28.5%"></span></span><span class="val num">28.5%</span><small>最常被討論的地方：新聞 43.2%</small></div>
+ <div class="bar"><span>李四川（新北）</span><span class="track"><span class="fill" style="width:19.2%"></span></span><span class="val num">19.2%</span><small>最常被討論的地方：新聞 51.3%</small></div>
+ <figcaption>資料：QSearch，2026/8/17–23 這一週。</figcaption></figure>`;
+const ml=a=>`<ul class="mlist">${a.map(x=>`<li><b>${esc(x[0])}</b>${esc(x[1])}</li>`).join('')}</ul>`;
+const tl=(t,l)=>`<button class="tolink" type="button" data-tool="${t}">${I('tool')}${l}</button>`;
+
+const HOURS=[
+{id:'s1',n:'第一段',range:'0:00 – 1:15',name:'平台、別人、聲量',desc:'先看候選人在哪裡被討論、誰在幫他們講，再學怎麼拆聲量。'},
+{id:'s2',n:'第二段',range:'1:15 – 2:20',name:'語氣、顏色、底線',desc:'休息完看怎麼講話、顏色怎麼統一，還有哪些事不能做。'},
+{id:'s3',n:'第三段',range:'2:20 – 3:00',name:'換你做',desc:'拆自己的帳號，或排一週的內容。'}
+];
+const STOPS={
+s1:[
+{id:'u1',time:'0:00 – 0:25',k:'講',name:'單元一：戰場在哪個平台',detail:'同一場選戰，每個人被討論的地方差超多。經營帳號，先搞清楚你的觀眾在哪。Threads 在台灣超紅：台灣人口只占全球 0.28%，卻貢獻 Threads 全球約五分之一的流量；18–24 歲有 44% 在用。',media:CHART,alert:'問同學：你的觀眾在哪個平台？跟你最常發的是同一個嗎？'},
+{id:'u2',time:'0:25 – 0:45',k:'講',name:'單元二：讓別人幫你講',detail:'上面這四位，官方帳號自己發的只占全部討論的 0.03%–4.14%，其他通通是別人在講！',media:ml([['所以重點是','二創、迷因、留言區、分享，比你自己發什麼還重要。'],['選戰裡看到的','年輕人自己做的二創、迷因、「海巡」；短影音爆紅之後又被新聞報，連不滑 Threads 的爸媽都看到了。']]),alert:'小練習：搜一下自己的帳號名稱，數數看有幾則是「別人提到你」。'},
+{id:'u3',time:'0:45 – 1:15',k:'講',name:'單元三：流量≠支持',detail:'流量很大，不代表會贏！要一起看四件事：在哪被聊、聊什麼、好還是壞、誰在講。',media:ml([['洋流案例','沈伯洋陣營說 30 天有 9,000 萬流量，但 1 月到 10 月中約 17 萬筆討論裡，聊政策的只有 4–5%。最後沒贏蔣萬安。'],['兩種打法放一起看','民進黨陣營靠數據跟社群；國民黨陣營承認追不上，回頭打組織戰。只看方法，不評對錯。'],['換到自媒體','粉絲多不等於有業績，要看留言在聊什麼、有沒有人真的買單。']])+tl('dims','打開四個維度')}
+],
+s2:[
+{id:'b1',time:'1:15 – 1:25',k:'休',name:'休息',detail:'喝水、上廁所。順便打開你的 IG 或 Threads，等一下會用到。'},
+{id:'u4',time:'1:25 – 1:50',k:'講',name:'單元四：把官腔拿掉',detail:'Threads 吃的是即時、短、有人味；官方長文說教，滑過去就沒了。',media:ml([['怎麼做','第一人稱、拍幕後、開直播，讓帳號像一個人，不像一個單位。'],['選戰裡看到的','蔡英文、陳水扁很「活網」地回網友；蔣萬安直接在臉書跟網友來回，留言區變成跨世代辯論場。']]),alert:'小練習：同一則公告寫兩版，一版官方長文、一版一句話，全班舉手選你會按讚的那版。'},
+{id:'u5',time:'1:50 – 2:05',k:'講',name:'單元五：顏色要統一',detail:'顏色統一，大家才記得住你。這次很多候選人乾脆不用政黨色，改用自己的顏色！',media:ml([['一個顏色用到底','賴瑞隆（民進黨，高雄）海報、文宣、周邊全是同一個桃紅色。'],['一個顏色一個意思','柯志恩（國民黨，高雄）用四個顏色，各代表一種產業。'],['不用政黨色','台南議員候選人林燕祝用紫色、李佳蓉用粉橘（國民黨），陳秋萍用粉紅（民進黨），李宗霖用橘色（無黨籍）。']])+tl('palette','抓你的品牌色'),alert:'問同學：你的帳號有自己的顏色嗎？截一張個人頁，看起來像同一個人做的嗎？'},
+{id:'u6',time:'2:05 – 2:20',k:'講',name:'單元六：底線在哪',detail:'做自媒體，哪些事不能做？選戰裡這幾招，剛好是反面教材。',media:ml([['養帳號','先發好幾個月的生活、旅遊，累積到有人追蹤，選前才開始推政治內容。'],['隱形業配','美國期中選舉有候選人找網紅合作，卻沒說有付錢。'],['假訊息','傳得快，是因為它戳中情緒、講出你本來就相信的事。轉發前先查！']]),alert:'問同學：你接過合作嗎？你都怎麼標？'}
+],
+s3:[
+{id:'p1',time:'2:20 – 2:55',k:'做',name:'實作：二選一',detail:'手機就能做。',media:ml([['拆自己的帳號','挑最近 10 則貼文，用四個維度各寫一句。'],['排一週內容','幫一個議題或虛構人物寫 3 則 Threads、1 支 Reels 腳本，再定一組品牌色。']])+tl('dims','四個維度')+tl('week','一週內容表')},
+{id:'p2',time:'2:55 – 3:00',k:'看',name:'回家作業',detail:'照這週排的內容真的發出去，下週帶數據回來，用四個維度報告！'}
+]};
+
+/* state */
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)return s}catch(e){}return{done:{},start:null,dims:[70,40,10,15],week:[]}}
+let state=load();if(!state.dims)state.dims=[70,40,10,15];if(!state.week)state.week=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+let tt;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2400)}
+const toMin=x=>{const[a,b]=x.split(':');return +a*60+ +b};
+const span=t=>{const m=t.match(/\d+:\d{2}/g)||[];const s=m[0]?toMin(m[0]):0;return{s,e:m[1]?toMin(m[1]):s+5}};
+const elapsed=()=>state.start?Math.floor((Date.now()-state.start)/60000):null;
+const fmt=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+const allStops=()=>HOURS.flatMap(h=>STOPS[h.id]);
+function nowStop(){const e=elapsed();if(e==null)return null;return allStops().find(s=>{const t=span(s.time);return e>=t.s&&e<t.e})||null}
+
+/* pages */
+const kTag={'講':'<span class="act demo">老師講</span>','做':'<span class="act">動手</span>','看':'<span class="act">作業</span>','休':'<span class="act brk">休息</span>'};
+function home(){
+ const e=elapsed(),n=nowStop(),doneN=Object.keys(state.done).length,total=allStops().length;
+ return `<div class="cover"><svg class="stamp" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-bu"/></svg><div style="width:100%;position:relative">
+  <p class="kicker">南臺 · 自媒體課 · 3 HOURS</p>
+  <h1>選戰就是一場<br>90 天的自媒體經營</h1>
+  <p class="sub">選舉剛結束，來拆候選人怎麼經營自己<span class="dot">.</span></p>
+  <button type="button" data-go="route">${I('right')}看今天的課表</button>
+ </div></div>
+ <div class="lead">
+  ${e==null?`<div class="state">還沒開始上課</div><h2>三小時，<span class="num">6</span> 個單元</h2><p>老師按下開始後，這裡會顯示現在上到哪裡。</p>`
+  :`<div class="state">已經上了</div><h2><span class="clock">${fmt(Math.min(e,999))}</span></h2><p>${n?`現在：${esc(n.name)}`:(e>=180?'下課了':'—')}</p>`}
+  <div class="meter"><i style="width:${Math.round(doneN/total*100)}%"></i></div>
+  <p class="num" style="font-size:12px;margin:0">${doneN} / ${total} 段蓋章了</p>
+  <div class="btnrow"><button class="btn dark" type="button" id="startBtn">${state.start?'重新計時':'開始上課'}</button><button class="btn ghost" type="button" data-go="route">課表</button></div>
+ </div>
+ <div class="section"><h2>三段</h2>
+  ${HOURS.map((h,i)=>`<button class="hourrow" type="button" data-hour="${i}"><span class="blk">${i+1}</span><div><div class="dmeta num">${h.range}</div><h3>${esc(h.n)}：${esc(h.name)}</h3><p>${esc(h.desc)}</p></div>${I('right')}</button>`).join('')}
+ </div>
+ <div class="section"><h2>上課須知</h2>
+  <div class="rule"><b>給誰上</b>已經在經營 IG、Threads、YouTube 的同學，手機就夠。</div>
+  <div class="rule"><b>上完你會</b>知道該顧哪個平台、怎麼讓別人幫你講、流量跟業績差在哪，還會排一週的內容。</div>
+  <div class="rule"><b>先講好</b>只看「經營方法」，不評候選人、不聊投誰！案例藍、綠、白、無黨籍都有放。</div>
+ </div>`;
+}
+let curHour=0;
+function route(){
+ const h=HOURS[curHour],n=nowStop();
+ return `<div class="tabs"><div class="seg" role="tablist">
+  <span class="seg-thumb" style="transform:translateX(${curHour*100}%)"></span>
+  ${HOURS.map((x,i)=>`<button type="button" role="tab" aria-selected="${i===curHour}" data-hour="${i}">${x.n}<span>${x.range}</span></button>`).join('')}
+ </div></div>
+ <div class="seghead"><div class="dmeta num">${h.range}</div><h2>${esc(h.name)}</h2></div>
+ <p class="daydesc">${esc(h.desc)}</p>
+ <ol class="timeline">
+ ${STOPS[h.id].map(s=>{const done=state.done[s.id],now=n&&n.id===s.id,[a,b]=s.time.split(' – ');return `<li class="stop${done?' done':''}${now?' now':''}">
+  <div class="stime"><b class="num">${a}</b><span class="num">${b?'– '+b:''}</span></div>
+  <div class="sbody">${now?'<span class="tag">現在</span><br>':''}<h3>${kTag[s.k]||''}${esc(s.name)}</h3>
+   <p class="detail">${esc(s.detail)}</p>
+   ${s.media||''}
+   ${s.alert?`<div class="alert">${I('warn')}<span>${esc(s.alert)}</span></div>`:''}
+   <button class="chk" type="button" data-done="${s.id}" aria-pressed="${!!done}">${I('bu','bu')}${done?'蓋章了':'上完蓋章'}</button>
+  </div></li>`}).join('')}
+ </ol>`;
+}
+const RULES=[
+ v=>v>=80?'幾乎都在同一個平台，主場很清楚。':v>=50?'有主場，也有第二個平台在長。':'分得很散，先挑一個主場顧好。',
+ v=>v>=60?'大家在聊你想經營的主題。':v>=30?'一半在聊別的，看看是哪些話題。':'留言都在聊別的，你的主題沒被接住。',
+ v=>v<=10?'負評很少。':v<=30?'有一些負評，看看是在講什麼。':'負評偏多，先找出原因。',
+ v=>v>=30?'很多人在幫你講！':v>=10?'有人開始提到你了。':'大多是你自己在講，想想怎麼讓別人參與。'
+];
+const DQ=['① 在哪被聊：互動最多的那個平台，占全部互動幾 %？','② 聊什麼：留言裡跟你想經營的主題有關的，占幾 %？','③ 好還是壞：負評占幾 %？','④ 誰在講：別人提到你（標註、分享、二創）占幾 %？'];
+const DAYS=['一','二','三','四','五','六','日'];
+const PLAT=['Threads','IG 貼文','Reels','限時動態','YouTube'];
+const MOVE=['用到哪一招？','讓別人幫你講','把官腔拿掉','顏色要統一'];
+const EX=['開場：這週我要幹嘛','幕後：今天拍到一半的樣子','問大家：你們會選哪一個？','Reels：15 秒重點整理','回覆留言區最多人問的','分享別人的二創','一週回顧＋下週預告'];
+let picURL=null;
+function tools(){
+ return `<div class="pagehead"><h1>工具<span class="dot">.</span></h1><p>上課會用到的三個小工具。你填的東西只存在你自己的手機上。</p></div>
+ <div class="section" id="t-dims"><h2>四個維度：拆你的帳號</h2>
+  <div class="tool form">
+   <p class="help" style="margin:0 0 6px">先放範例數字，換成你自己的。看最近 10 則貼文，估個大概就好。</p>
+   ${DQ.map((q,i)=>`<div class="dim"><label class="fl" for="d${i}">${q}</label><div class="dimrow"><input type="range" id="d${i}" min="0" max="100" value="${state.dims[i]}"><output id="o${i}" for="d${i}">${state.dims[i]}%</output></div><div class="read" id="r${i}">${RULES[i](state.dims[i])}</div></div>`).join('')}
+   <p class="help">課堂用的粗略判斷，不是標準答案。</p>
+  </div></div>
+ <div class="section" id="t-palette"><h2>抓你的品牌色</h2>
+  <div class="tool form">
+   <label class="fl" for="pic">上傳一張你的個人頁截圖</label>
+   <input type="file" id="pic" accept="image/*" class="field" style="font-size:14px">
+   <div class="picrow" style="margin-top:12px"><img id="picimg" alt="用來抓色的圖片"><div><p class="help" style="margin:0" id="palmsg">${picURL?'這是你的截圖':'現在是範例圖'}。點色塊可以複製色碼。</p><div class="pal" id="pal"></div></div></div>
+   <p class="help">圖片只在你的手機裡處理，不會傳到任何地方。</p>
+  </div></div>
+ <div class="section" id="t-week"><h2>一週內容表</h2>
+  <div class="tool form">
+   ${DAYS.map((d,i)=>{const r=state.week[i]||{};return `<div class="wk"><span class="d">${d}</span>
+    <select class="field" id="wp${i}" aria-label="星期${d}的平台">${PLAT.map(p=>`<option${r.p===p?' selected':''}>${p}</option>`).join('')}</select>
+    <input class="field" type="text" id="wt${i}" aria-label="星期${d}的內容" placeholder="例：${EX[i]}" value="${esc(r.t||'')}">
+    <select class="field mv" id="wm${i}" aria-label="星期${d}用到哪一招">${MOVE.map(p=>`<option${r.m===p?' selected':''}>${p}</option>`).join('')}</select></div>`}).join('')}
+   <div class="btnrow"><button class="btn dark" type="button" id="wcopy">複製成文字</button><button class="btn ghost" type="button" id="wclear">清空</button></div>
+  </div></div>`;
+}
+const PAGES={home,route,tools};
+let page='home';
+function render(){
+ for(const k in PAGES){const el=document.getElementById('page-'+k);el.classList.toggle('active',k===page);if(k===page)el.innerHTML=PAGES[k]()}
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ if(page==='tools')loadPic(picURL||SAMPLE);
+}
+function go(p,anchor){page=p;try{history.replaceState(null,'','#'+p)}catch(e){}render();
+ const t=anchor&&document.getElementById(anchor);if(t)t.scrollIntoView();else window.scrollTo(0,0)}
+
+/* palette */
+const SAMPLE='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400" viewBox="0 0 300 400"><rect width="300" height="400" fill="#f4efe6"/><rect x="4" y="4" width="94" height="126" fill="#2f4858"/><rect x="103" y="4" width="94" height="126" fill="#e9dcc9"/><rect x="202" y="4" width="94" height="126" fill="#d8834a"/><rect x="4" y="135" width="94" height="126" fill="#e9dcc9"/><rect x="103" y="135" width="94" height="126" fill="#2f4858"/><rect x="202" y="135" width="94" height="126" fill="#86a397"/><rect x="4" y="266" width="94" height="126" fill="#d8834a"/><rect x="103" y="266" width="94" height="126" fill="#86a397"/><rect x="202" y="266" width="94" height="126" fill="#2f4858"/></svg>');
+const hex=c=>'#'+c.slice(0,3).map(v=>Math.round(v).toString(16).padStart(2,'0')).join('').toUpperCase();
+function palette(img){
+ const w=120,h=Math.max(1,Math.round(120*(img.naturalHeight||160)/(img.naturalWidth||120)));
+ const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.drawImage(img,0,0,w,h);
+ let d;try{d=x.getImageData(0,0,w,h).data}catch(_){return null}
+ const m=new Map();for(let i=0;i<d.length;i+=4){if(d[i+3]<128)continue;const k=(d[i]>>4)<<8|(d[i+1]>>4)<<4|(d[i+2]>>4);const e=m.get(k)||[0,0,0,0];e[0]+=d[i];e[1]+=d[i+1];e[2]+=d[i+2];e[3]++;m.set(k,e)}
+ const arr=[...m.values()].map(e=>[e[0]/e[3],e[1]/e[3],e[2]/e[3],e[3]]).sort((a,b)=>b[3]-a[3]);
+ const out=[];for(const c of arr){if(out.every(o=>Math.hypot(o[0]-c[0],o[1]-c[1],o[2]-c[2])>48))out.push(c);if(out.length===5)break}
+ return out;
+}
+function loadPic(src){
+ const im=document.getElementById('picimg');if(!im)return;
+ im.onload=()=>{const out=palette(im),pal=document.getElementById('pal');if(!pal)return;
+  if(!out||!out.length){pal.innerHTML='';document.getElementById('palmsg').textContent='這張圖抓不到顏色，換一張試試。';return}
+  pal.innerHTML=out.map(c=>`<button type="button" class="sw" data-hex="${hex(c)}"><i style="background:${hex(c)}"></i><span>${hex(c)}</span></button>`).join('')};
+ im.onerror=()=>{const m=document.getElementById('palmsg');if(m)m.textContent='這個檔案打不開，換一張圖片試試。'};
+ im.src=src;
+}
+const copy=(txt,ok)=>{try{navigator.clipboard.writeText(txt).then(()=>toast(ok),()=>toast('沒辦法自動複製，請截圖保存'))}catch(_){toast('沒辦法自動複製，請截圖保存')}};
+const collect=()=>DAYS.map((_,i)=>({p:document.getElementById('wp'+i).value,t:document.getElementById('wt'+i).value,m:document.getElementById('wm'+i).value}));
+
+/* events */
+let armed=false;
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t)return;
+ if(t.dataset.page){go(t.dataset.page);return}
+ if(t.dataset.go){e.preventDefault();go(t.dataset.go);return}
+ if(t.dataset.tool){go('tools','t-'+t.dataset.tool);return}
+ if(t.dataset.hour!=null){curHour=+t.dataset.hour;if(page!=='route')go('route');else render();return}
+ if(t.dataset.done){const id=t.dataset.done;if(state.done[id])delete state.done[id];else state.done[id]=true;save();render();return}
+ if(t.dataset.hex){copy(t.dataset.hex,'已複製 '+t.dataset.hex);return}
+ if(t.id==='startBtn'){state.start=Date.now();state.done={};save();toast('開始計時');render();return}
+ if(t.id==='wcopy'){copy('我的一週內容\n'+collect().map((r,i)=>`週${DAYS[i]}｜${r.p}｜${r.t||'（還沒寫）'}${r.m!==MOVE[0]?'｜'+r.m:''}`).join('\n'),'已複製，可以貼到備忘錄');return}
+ if(t.id==='wclear'){
+  if(!armed){armed=true;t.textContent='再按一次確定';setTimeout(()=>{armed=false;const b=document.getElementById('wclear');if(b)b.textContent='清空'},3000);return}
+  armed=false;state.week=[];save();render();toast('清空了');return}
+});
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(/^d\d$/.test(t.id)){const i=+t.id[1],v=+t.value;state.dims[i]=v;document.getElementById('o'+i).textContent=v+'%';document.getElementById('r'+i).textContent=RULES[i](v);save();return}
+ if(/^w[ptm]\d$/.test(t.id)){state.week=collect();save()}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='pic'){const f=t.files[0];if(f){picURL=URL.createObjectURL(f);document.getElementById('palmsg').textContent='這是你的截圖。點色塊可以複製色碼。';loadPic(picURL)}return}
+ if(/^w[ptm]\d$/.test(t.id)){state.week=collect();save()}
+});
+setInterval(()=>{if(state.start&&(page==='home'||page==='route'))render()},30000);
+const h0=(location.hash||'').slice(1);if(PAGES[h0])page=h0;
+render();
+</script>
+
+</body>
+</html>
