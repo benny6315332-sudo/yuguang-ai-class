@@ -166,8 +166,32 @@ input[type=range]{width:100%;accent-color:var(--rust)}
 .wk .field{padding:8px 9px;font-size:15px}
 @media(min-width:620px){.wk{grid-template-columns:2.2em 8em minmax(0,1fr) 10em}.wk .mv{grid-column:auto}}
 
+/* review */
+.vp{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--rust);padding:0 6px;margin-left:8px;vertical-align:3px;letter-spacing:0}
+.rv{margin-top:14px;background:var(--card);border:1px solid var(--line);padding:16px}
+.rv h3{font-size:17px;line-height:1.45;margin-bottom:4px}
+.rv p{margin:0;font-size:14px;line-height:1.8;color:#4d554f}
+.rvgrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.rvgrid .rv{margin-top:0}
+@media(min-width:620px){.rvgrid{grid-template-columns:1fr 1fr}}
+.stat{display:flex;align-items:baseline;gap:12px;margin-top:14px}
+.stat b{font:500 52px/1 var(--mono);color:var(--rust);letter-spacing:-.04em}
+.stat span{font-size:14px;font-weight:700}
+.rvt-wrap{overflow-x:auto;margin-top:14px}
+.rvt{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+.rvt th{background:var(--ink);color:var(--on-ink);text-align:left;padding:9px 10px;font-weight:700}
+.rvt td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.rvt td:first-child{font-weight:700;white-space:nowrap}
+.flow2{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.flow2 .rv{margin-top:0}
+.flow2 .ar{text-align:center;color:var(--rust);font:500 18px var(--mono)}
+.quote{background:var(--ink);color:var(--on-ink);padding:22px 18px;margin-top:14px}
+.quote p{font-size:22px;line-height:1.5;font-weight:900;margin:0}
+.quote small{display:block;margin-top:8px;font-size:12px;color:var(--on-ink-muted)}
+.disc{background:var(--rust);color:#fff;padding:14px 16px;margin-top:12px;font-size:15px;line-height:1.75}
+.disc b{display:block;font-size:12px;opacity:.85}
 /* bottom nav */
-.bnav{position:fixed;left:0;right:0;bottom:0;z-index:45;height:calc(var(--nav) + env(safe-area-inset-bottom,0px));padding:0 max(0px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr)}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:45;height:calc(var(--nav) + env(safe-area-inset-bottom,0px));padding:0 max(0px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(0px,env(safe-area-inset-left,0px));background:var(--paper);border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr)}
 .bnav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:var(--muted)}
 .bnav .ico{width:26px;height:26px;stroke-width:2.1}
 .bnav button.active{color:var(--rust)}
@@ -215,6 +239,7 @@ footer{border-top:1px solid var(--ink);padding:22px 0 calc(var(--nav) + 30px + e
  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></symbol>
  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5C6.5 4.2 9.5 4.2 12 6c2.5-1.8 5.5-1.8 8-.5V19c-2.5-1.3-5.5-1.3-8 .5-2.5-1.8-5.5-1.8-8-.5Z"/><path d="M12 6v13.5"/></symbol>
  <symbol id="i-bu" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18.6 9.5v21M19.8 18.6l7.2 4.2" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
 </svg>
 
@@ -222,13 +247,14 @@ footer{border-top:1px solid var(--ink);padding:22px 0 calc(var(--nav) + 30px + e
 <header><div class="wrap head">
  <a class="brand" href="#home" data-go="home">選戰 90 天<span class="dot">.</span></a>
  <span class="when num">3 HOURS</span>
- <nav class="topnav" aria-label="主選單"><button data-page="home">首頁</button><button data-page="route">課程</button><button data-page="tools">工具</button></nav>
+ <nav class="topnav" aria-label="主選單"><button data-page="home">首頁</button><button data-page="route">課程</button><button data-page="tools">工具</button><button data-page="review">評測</button></nav>
  <nav class="journey" aria-label="切換課程"><a href="../">AI</a><span class="on" aria-current="page">選戰</span></nav>
 </div></header>
 <main class="wrap">
  <section class="page" id="page-home" aria-label="首頁"></section>
  <section class="page" id="page-route" aria-label="課程"></section>
  <section class="page" id="page-tools" aria-label="工具"></section>
+ <section class="page" id="page-review" aria-label="評測"></section>
 </main>
 <footer><div class="wrap"><p class="src">資料整理到 2026/12/1：
  <a href="https://udn.com/news/story/123296/9909776" target="_blank" rel="noopener">聯合報｜蘇蘅：當Threads進化成選戰核心戰場</a>、
@@ -240,11 +266,13 @@ footer{border-top:1px solid var(--ink);padding:22px 0 calc(var(--nav) + 30px + e
  <a href="https://youtu.be/VIlVk_1F4fI" target="_blank" rel="noopener">沒轉外框的學藝股長：蔣萬安和沈伯洋的競選官網，誰更好？</a>、
  <a href="https://tw.news.yahoo.com/%E6%B2%88%E4%BC%AF%E6%B4%8B-%E6%94%BF%E7%AD%96%E5%B3%B6-%E7%B4%85%E5%88%B0%E5%9C%8B%E5%A4%96-%E6%97%A5%E6%9C%AC%E4%BD%9C%E5%AE%B6%E4%B9%9F%E8%BD%89%E7%99%BC-071230272.html" target="_blank" rel="noopener">沈伯洋「政策島」紅到國外</a>、
  <a href="https://www.cna.com.tw/news/aloc/202606240104.aspx" target="_blank" rel="noopener">中央社：沈伯洋競選官網由「食夢黑貘」統籌</a>、
- <a href="https://github.com/dAAAb/ai2033.taipei" target="_blank" rel="noopener">臺北 2033 原始碼與說明</a>。</p></div></footer>
+ <a href="https://github.com/dAAAb/ai2033.taipei" target="_blank" rel="noopener">臺北 2033 原始碼與說明</a>、
+ <a href="https://news.ebc.net.tw/news/politics/583195" target="_blank" rel="noopener">東森新聞：蔣萬安贏近12萬票</a>。</p></div></footer>
 <nav class="bnav" aria-label="手機導覽">
  <button data-page="home"><svg class="ico"><use href="#i-home"/></svg>首頁</button>
  <button data-page="route"><svg class="ico"><use href="#i-clock"/></svg>課程</button>
  <button data-page="tools"><svg class="ico"><use href="#i-tool"/></svg>工具</button>
+ <button data-page="review"><svg class="ico"><use href="#i-book"/></svg>評測</button>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -279,7 +307,7 @@ s1:[
 s2:[
 {id:'b1',time:'1:15 – 1:25',k:'休',name:'休息',detail:'喝水、上廁所。順便打開你的 IG 或 Threads，等一下會用到。'},
 {id:'u4',time:'1:25 – 1:40',k:'講',name:'單元四：把官腔拿掉',detail:'Threads 吃的是即時、短、有人味；官方長文說教，滑過去就沒了。',media:ml([['怎麼做','第一人稱、拍幕後、開直播，讓帳號像一個人，不像一個單位。'],['選戰裡看到的','蔡英文、陳水扁很「活網」地回網友；蔣萬安直接在臉書跟網友來回，留言區變成跨世代辯論場。']]),alert:'小練習：同一則公告寫兩版，一版官方長文、一版一句話，全班舉手選你會按讚的那版。'},
-{id:'v1',time:'1:40 – 1:50',k:'影',name:'看影片：兩邊的網站，誰更好？',detail:'學藝股長這支影片比的是兩位候選人的競選網站。畫面裡在開小黃送外送的是「臺北 2033」，把蔣萬安 10/8 宣布的松山機場變 AI 園區，做成可以開車逛的 3D 台北。兩邊都把落落長的政見，變成可以「玩」的東西。',media:ml([['沈伯洋官網：HEART 政策島','10/22 上線。14 個主題、94 項政策做成一座可以逛的島，可以搜關鍵字，「協作線」會畫出政策之間怎麼連在一起。有人說像《動物森友會》，上線貼文隔天就破 13 萬讚。網站由「食夢黑貘」統籌公民科技志工一起做。'],['臺北 2033：外送王','國民黨不分區立委葛如鈞做的非官方粉絲作品，網站自己有標「非官方」。開小黃在 3D 台北送 5 單、計時、上全台排行榜，還有 2026⇄2033 切換、逐字稿和簡報。'],['要學的第一件事：讓人「玩」','逛島、比賽，都比讀政見表停得久。你的長內容也能變成測驗、地圖、挑戰。'],['要學的第二件事：留一個分享的鉤子','排行榜加上「你能比我快嗎？」的挑戰連結，玩的人自己會轉。這就是單元二的讓別人幫你講。'],['要想的一件事：玩完記得什麼？','記住政見，還是只記得排行榜？好玩也不等於看懂，跟單元三的流量≠支持是同一件事。']])+`<a class="tolink" href="https://youtu.be/VIlVk_1F4fI" target="_blank" rel="noopener">${I('right')}看影片</a><a class="tolink" href="https://ai2033.taipei/3d/" target="_blank" rel="noopener">${I('right')}玩臺北 2033</a><a class="tolink" href="https://claude.ai/artifact/HdpQqNqaaxbna3YzG8PVTX" target="_blank" rel="noopener">${I('right')}看評測簡報</a>`,alert:'小練習：分兩組，一組逛政策島 5 分鐘、一組玩外送王一單。回來各說一句：你記住了哪一個政見？你會分享嗎？'},
+{id:'v1',time:'1:40 – 1:50',k:'影',name:'看影片：兩邊的網站，誰更好？',detail:'學藝股長這支影片比的是兩位候選人的競選網站。畫面裡在開小黃送外送的是「臺北 2033」，把蔣萬安 10/8 宣布的松山機場變 AI 園區，做成可以開車逛的 3D 台北。兩邊都把落落長的政見，變成可以「玩」的東西。',media:ml([['沈伯洋官網：HEART 政策島','10/22 上線。14 個主題、94 項政策做成一座可以逛的島，可以搜關鍵字，「協作線」會畫出政策之間怎麼連在一起。有人說像《動物森友會》，上線貼文隔天就破 13 萬讚。網站由「食夢黑貘」統籌公民科技志工一起做。'],['臺北 2033：外送王','國民黨不分區立委葛如鈞做的非官方粉絲作品，網站自己有標「非官方」。開小黃在 3D 台北送 5 單、計時、上全台排行榜，還有 2026⇄2033 切換、逐字稿和簡報。'],['要學的第一件事：讓人「玩」','逛島、比賽，都比讀政見表停得久。你的長內容也能變成測驗、地圖、挑戰。'],['要學的第二件事：留一個分享的鉤子','排行榜加上「你能比我快嗎？」的挑戰連結，玩的人自己會轉。這就是單元二的讓別人幫你講。'],['要想的一件事：玩完記得什麼？','記住政見，還是只記得排行榜？好玩也不等於看懂，跟單元三的流量≠支持是同一件事。']])+`<a class="tolink" href="https://youtu.be/VIlVk_1F4fI" target="_blank" rel="noopener">${I('right')}看影片</a><a class="tolink" href="https://ai2033.taipei/3d/" target="_blank" rel="noopener">${I('right')}玩臺北 2033</a><button class="tolink" type="button" data-go="review">${I('right')}看評測整理</button>`,alert:'小練習：分兩組，一組逛政策島 5 分鐘、一組玩外送王一單。回來各說一句：你記住了哪一個政見？你會分享嗎？'},
 {id:'u5',time:'1:50 – 2:05',k:'講',name:'單元五：顏色要統一',detail:'顏色統一，大家才記得住你。這次很多候選人乾脆不用政黨色，改用自己的顏色！',media:ml([['一個顏色用到底','賴瑞隆（民進黨，高雄）海報、文宣、周邊全是同一個桃紅色。'],['一個顏色一個意思','柯志恩（國民黨，高雄）用四個顏色，各代表一種產業。'],['不用政黨色','台南議員候選人林燕祝用紫色、李佳蓉用粉橘（國民黨），陳秋萍用粉紅（民進黨），李宗霖用橘色（無黨籍）。']])+tl('palette','抓你的品牌色'),alert:'問同學：你的帳號有自己的顏色嗎？截一張個人頁，看起來像同一個人做的嗎？'},
 {id:'u6',time:'2:05 – 2:20',k:'講',name:'單元六：底線在哪',detail:'做自媒體，哪些事不能做？選戰裡這幾招，剛好是反面教材。',media:ml([['養帳號','先發好幾個月的生活、旅遊，累積到有人追蹤，選前才開始推政治內容。'],['隱形業配','美國期中選舉有候選人找網紅合作，卻沒說有付錢。'],['假訊息','傳得快，是因為它戳中情緒、講出你本來就相信的事。轉發前先查！']]),alert:'問同學：你接過合作嗎？你都怎麼標？'}
 ],
@@ -382,7 +410,68 @@ function tools(){
    <div class="btnrow"><button class="btn dark" type="button" id="wcopy">複製成文字</button><button class="btn ghost" type="button" id="wclear">清空</button></div>
   </div></div>`;
 }
-const PAGES={home,route,tools};
+function review(){
+ const V='<span class="vp">影片觀點</span>';
+ const rv=(h,p)=>`<div class="rv"><h3>${h}</h3><p>${p}</p></div>`;
+ return `<div class="pagehead"><h1>競選官網評測<span class="dot">.</span></h1><p>整理自 YouTube 頻道「沒轉外框的學藝股長」〈蔣萬安和沈伯洋的競選官網，誰更好？〉。標「影片觀點」的是影片作者的看法，不是老師的立場。最後有一段反方觀點。</p></div>
+ <div class="btnrow" style="margin-top:0"><a class="btn dark" href="https://youtu.be/VIlVk_1F4fI" target="_blank" rel="noopener" style="text-decoration:none">看原片</a><button class="btn ghost" type="button" data-go="route">回課表</button></div>
+
+ <div class="section"><h2>為什麼要看競選官網</h2>
+  <p class="detail" style="color:var(--ink)">網站是設計與政策溝通的延伸，看得出團隊的專業度、誠意與處事態度。影片用三個指標來評：</p>
+  <div class="rvgrid">${rv('01　資訊架構與查找效率','市民能不能很快找到自己關心的政見？')}${rv('02　互動與視覺品質','科技和動畫是加分，還是華而不實？')}${rv('03　品牌一致性與公關誠信','作品歸屬、致敬出處、品質把關做得如何？')}</div>
+ </div>
+
+ <div class="section"><h2>蔣萬安官網：亮點與架構${V}</h2>
+  <div class="stat"><b>21</b><span>個互動與資訊頻道，用「電視遙控器切換頻道」包起來，初期企劃有野心。</span></div>
+  <ul class="mlist"><li><b>政績資訊網</b>有分類標籤（安居樂業、大有可為）、索引和關鍵字搜尋，基本 UX 邏輯清楚。</li><li><b>政見兌現表</b>有明確的判定標準、出處和爭議紀錄，有查證價值。</li><li><b>視覺定位</b>主打「輝煌台北夢」與未來願景，例如松山機場改建 AI 園區。</li></ul>
+ </div>
+
+ <div class="section"><h2>蔣萬安官網：痛點${V}</h2>
+  <div class="rvgrid">${rv('3D 遊戲華而不實','《台北 2033》開車遊戲手感差、容易穿模，建模粗糙，沉浸感不足。')}${rv('視覺聯想偏差','《AI 黃金世紀》的風格太像房地產建案廣告。')}${rv('頻道各自為政','頻道之間不能串聯，同一主題的資訊反覆出現。')}${rv('品質落差大','混了大量網友 DIY 作品卻沒有官方區隔，例如 71 格沒有索引的長頁。')}</div>
+  <div class="alert">${I('warn')}<span>政績對比：已做與進行中 13 項，願景卻列了 83 項，沒有交代優先順序。</span></div>
+ </div>
+
+ <div class="section"><h2>關鍵爭議：《施政島》與「非官方」${V}</h2>
+  ${rv('定位羅生門','由競辦 AI 總幹事公開發表、也被媒體報導，網站上卻處處標註「粉絲創作、非官方網站」。')}
+  <div class="rvgrid">${rv('法律層面','著作權不保護「島嶼＋政策」這種概念；低多邊形風格常見、程式碼由 AI 生成，未必構成侵權。')}${rv('設計倫理與公關層面','沒有第一時間標註參考了對手的《政策島》，被發現後才補聲明、切割，傷害信任感。')}</div>
+ </div>
+
+ <div class="section"><h2>沈伯洋官網：架構與細節${V}</h2>
+  ${rv('傳統統一架構，用超連結串起來','沒有過度花俏的特效，各分頁之間互相連結，大幅減少資訊重複。')}
+  <ul class="mlist"><li><b>實拍照片</b>堅持用實拍取代 AI 假圖。</li><li><b>懶人包圖卡</b>政策內頁可以下載、分享，降低閱讀和轉發門檻。</li><li><b>《洋流誌》《瞬報》</b>作者與議題檢索清楚；兼顧政見與生活資訊（親子書店地圖、星座）。</li><li><b>伯洋分類帽</b>心理測驗鎖定 30–45 歲青壯年，自然引導讀政見。</li></ul>
+ </div>
+
+ <div class="section"><h2>沈伯洋官網：互動與公民參與${V}</h2>
+  ${rv('標竿作品《政策島》','參考桌遊《卡坦島》並主動公開說明出處；建模精緻，角色多元（原住民、輪椅族、親子），搭配「無限都更島」的流暢動態。')}
+  <div class="flow2">${rv('1　收集民意','《市長你給我聽好了》彈幕遊戲＋《台北民意觀察室》，彙整 7.8 萬筆投稿。')}<div class="ar">↓</div>${rv('2　產出解法','《市政 Debug 松》找開發者做出 App，團隊再篩選把關。')}</div>
+  <div class="alert">${I('warn')}<span>主要缺點：競選歌曲《洋流來襲》99% 是 AI 生成音樂，質感和共鳴度較低。</span></div>
+ </div>
+
+ <div class="section"><h2>六個維度，一張表${V}</h2>
+  <div class="rvt-wrap"><table class="rvt"><tr><th>維度</th><th>蔣萬安官網</th><th>沈伯洋官網</th></tr>
+  <tr><td>網站定位</td><td>互動遊戲區</td><td>資訊與公民互動平台</td></tr>
+  <tr><td>資訊架構</td><td>頻道拼裝，容易重複</td><td>統一串聯，動線順暢</td></tr>
+  <tr><td>科技應用</td><td>大量粗糙的 3D 與 AI</td><td>精緻低多邊形互動＋實拍</td></tr>
+  <tr><td>社群共創</td><td>沒有篩選，混在一起</td><td>主題導向，有品質把關</td></tr>
+  <tr><td>參考致敬</td><td>事後補標、切割</td><td>主動公開說明出處</td></tr>
+  <tr><td>最大弱點</td><td>公關切割、體驗零散</td><td>太依賴 AI 音樂</td></tr></table></div>
+ </div>
+
+ <div class="section"><h2>啟示：好網站靠「整合」與「誠意」</h2>
+  <div class="rvgrid">${rv('1　架構決定體驗','再多獨立小遊戲，都比不上清楚、不重複的資訊動線。')}${rv('2　AI 是工具，不是免死金牌','沒打磨過的 AI 建模或音樂，反而拉低專業感。')}${rv('3　共創需要策展','開放大家參與很好，但官方要做好分級和品質把關。')}${rv('4　尊重原創是底線','大方標註參考來源是加分，事後切割是公關災難。')}</div>
+ </div>
+
+ <div class="section"><h2>換個角度：另一方可能怎麼說</h2>
+  <div class="rvgrid">${rv('網站好不好，不等於選票','蔣萬安最後贏近 12 萬票連任。選民看的可能是政績，不是網站；就像流量≠支持。')}${rv('作品多，也可以看成開放','讓支持者自己動手做、自己分享，本身就是一種「讓別人幫你講」。')}${rv('評分標準來自設計評論者','他在意架構、原創、質感；一般市民可能更在意找不找得到資訊、好不好玩。')}${rv('「臺北 2033」有標清楚','網站標明非官方粉絲作品，原始碼公開，還附逐字稿和簡報。')}</div>
+  <div class="disc"><b>討論題</b>如果你是蔣萬安的網站團隊，看完這支影片，你會怎麼回應？</div>
+ </div>
+
+ <div class="section"><h2>結語</h2>
+  <div class="quote"><p>「把票投出去，絕不能把腦子和眼睛也交出去。」</p><small>—— 影片結語</small></div>
+  <ul class="mlist"><li><b>網站不該只是選前煙火</b>當選後應該繼續留著，讓選民檢視政見有沒有兌現。</li><li><b>不輕易反悔或切割</b>面對承諾與爭議，設計如此，施政亦然。</li></ul>
+ </div>`;
+}
+const PAGES={home,route,tools,review};
 let page='home';
 function render(){
  for(const k in PAGES){const el=document.getElementById('page-'+k);el.classList.toggle('active',k===page);if(k===page)el.innerHTML=PAGES[k]()}
