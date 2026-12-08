@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<title>拍片器材入門｜連結整理</title>
+<meta name="theme-color" content="#eae9e3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eae9e3;--card:#f4f3ee;--ink:#202521;--muted:#5c645e;--line:#c3c8bf;--rust:#9a5531;--rust-soft:#e39a71;--on-ink:#f4f3ee;--on-ink-muted:#a9b1aa;--header:56px;--mono:'DM Mono',ui-monospace,monospace;--sans:'Noto Sans TC',-apple-system,'PingFang TC',sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.num{font-family:var(--mono);letter-spacing:-.02em}
+.dot{color:var(--rust)}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px))}
+.topline{height:4px;background:var(--ink)}
+header{position:sticky;top:0;z-index:40;height:var(--header);background:var(--paper);border-bottom:1px solid var(--ink)}
+.head{height:100%;display:flex;align-items:center;gap:12px}
+.brand{font-weight:900;font-size:16px;letter-spacing:.02em;white-space:nowrap;text-decoration:none}
+.when{font-size:12px;color:var(--muted)}
+.journey{flex:none;margin-left:auto;display:flex;align-items:center;padding:3px;border-radius:17px;background:var(--ink)}
+.journey>*{position:relative;display:grid;place-items:center;width:43px;height:28px;border-radius:14px;color:#8f978f;font-size:12px;font-weight:700;text-decoration:none;transition:background .15s,color .15s}
+.journey .on{background:#ebe8df;color:var(--ink)}
+@media(hover:hover){.journey a:hover{color:#ebe8df}}
+.cover{background:var(--ink);color:var(--on-ink);padding:44px 0 28px}
+.cover .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--on-ink-muted);margin:0 0 12px}
+.cover h1{margin:0;font-size:clamp(32px,8vw,52px);line-height:1.15;font-weight:900}
+.cover h1 .dot{color:var(--rust-soft)}
+.cover p{margin:10px 0 0;color:#c9cfc8;font-size:15px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.toc a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid rgba(244,243,238,.5);font-size:13px;font-weight:700;text-decoration:none}
+@media(hover:hover){.toc a:hover{background:var(--on-ink);color:var(--ink)}}
+main{padding:8px 0 64px}
+.sec{padding-top:36px;scroll-margin-top:calc(var(--header) + 8px)}
+.sechead{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sechead .num{color:var(--rust);font-size:22px}
+.sechead h2{margin:0;font-size:24px;font-weight:900}
+.secsub{margin:10px 0 6px;color:var(--muted);font-size:14px}
+.links{list-style:none;margin:0;padding:0}
+.links li{border-bottom:1px solid var(--line)}
+.links a{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:14px 0;text-decoration:none;min-height:56px}
+.lt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.lt b{font-size:16px}
+.lt em{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--rust)}
+.ld{grid-column:1;color:var(--muted);font-size:14px;margin-top:2px}
+.ico{grid-row:1/3;grid-column:2;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
+@media(hover:hover){.links a:hover .lt b{text-decoration:underline;text-underline-offset:4px}.links a:hover .ico{color:var(--rust)}}
+footer{border-top:1px solid var(--ink);padding:18px 0 40px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><div class="wrap head">
+ <a class="brand" href="./">器材入門<span class="dot">.</span></a>
+ <span class="when num">LINKS</span>
+ <nav class="journey" aria-label="切換課程"><a href="../">AI</a><a href="../election/">選戰</a><span class="on" aria-current="page">器材</span></nav>
+</div></header>
+<section class="cover"><div class="wrap">
+ <p class="kicker">GEAR 101｜相機・收音・燈光</p>
+ <h1>拍片器材入門<span class="dot">.</span><br>連結整理</h1>
+ <p>上課提到的評測影片、頻道和 Fuji 配方都在這裡，點了直接開。</p>
+ <nav class="toc" aria-label="目錄"><a href="#s01">評測影片</a><a href="#s02">評測頻道</a><a href="#s03">Fuji 配方</a><a href="#s04">數據來源</a></nav>
+</div></section>
+<main class="wrap">
+<section class="sec" id="s01"><div class="sechead"><span class="num">01</span><h2>單支評測影片<span class="dot">.</span></h2></div><p class="secsub">對應簡報裡的器材，英文聽不懂就開 YouTube 自動翻譯字幕。</p><ul class="links"><li><a href="https://fstoppers.com/reviews/sony-a7-v-faster-a7-iv-where-are-real-tradeoffs-722577" target="_blank" rel="noopener"><span class="lt"><b>Sony a7 V</b><em>Gordon Laing</em></span><span class="ld">和 a7 IV、Canon R6 III 並排實測，看升級差在哪</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://fstoppers.com/gear/sony-a7-v-long-term-review-goes-beyond-spec-sheet-902178" target="_blank" rel="noopener"><span class="lt"><b>Sony a7 V</b><em>Jacek Sopotnicki</em></span><span class="ld">長期接案使用心得，真的拿去工作</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.cined.com/sony-a7-v-lab-test-rolling-shutter-dynamic-range-and-exposure-latitude/" target="_blank" rel="noopener"><span class="lt"><b>Sony a7 V</b><em>CineD</em></span><span class="ld">實驗室測試：果凍效應、動態範圍、曝光寬容度</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://dustinabbott.net/2023/08/sony-fe-20-70mm-f4-g-review/" target="_blank" rel="noopener"><span class="lt"><b>Sony FE 20-70mm F4 G</b><em>Dustin Abbott</em></span><span class="ld">完整鏡頭評測，銳利度、散景、實拍照片</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.youtube.com/watch?v=iiyq9yNBFnk" target="_blank" rel="noopener"><span class="lt"><b>DJI Pocket 4P</b><em>比較影片</em></span><span class="ld">Pocket 4P vs Sony A7 V：口袋相機跟全片幅差多少</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://fstoppers.com/reviews/review-djis-latest-mic-3-sleek-compact-wireless-mic-smart-features-designed-711416" target="_blank" rel="noopener"><span class="lt"><b>DJI Mic 3</b><em>Fstoppers</em></span><span class="ld">DJI Mic 3 評測：小巧和功能的取捨</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li></ul></section><section class="sec" id="s02"><div class="sechead"><span class="num">02</span><h2>國外評測頻道<span class="dot">.</span></h2></div><p class="secsub">點開是 YouTube 搜尋結果，第一個就是頻道。</p><ul class="links"><li><a href="https://www.youtube.com/results?search_query=CineD+lab+test" target="_blank" rel="noopener"><span class="lt"><b>CineD</b><em>實驗室數據</em></span><span class="ld">同一套方法測果凍效應、動態範圍，機身可以直接比</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.youtube.com/results?search_query=Gerald+Undone" target="_blank" rel="noopener"><span class="lt"><b>Gerald Undone</b><em>規格最細</em></span><span class="ld">錄影功能測得最完整，X-T4 也有評</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.youtube.com/results?search_query=Dan+Watson+camera+review" target="_blank" rel="noopener"><span class="lt"><b>Dan Watson</b><em>實拍評測</em></span><span class="ld">拍照錄影都拍，看得到真實使用</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.youtube.com/results?search_query=Dustin+Abbott+lens+review" target="_blank" rel="noopener"><span class="lt"><b>Dustin Abbott</b><em>鏡頭專門</em></span><span class="ld">鏡頭評測很細</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.youtube.com/results?search_query=Tony+and+Chelsea+Northrup" target="_blank" rel="noopener"><span class="lt"><b>Tony &amp; Chelsea Northrup</b><em>老牌綜合</em></span><span class="ld">評測量大，各家機身幾乎都有</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.youtube.com/results?search_query=PetaPixel+camera+review" target="_blank" rel="noopener"><span class="lt"><b>PetaPixel</b><em>新聞＋評測</em></span><span class="ld">新機一出就有評測</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li></ul></section><section class="sec" id="s03"><div class="sechead"><span class="num">03</span><h2>Fuji X Weekly 配方<span class="dot">.</span></h2></div><p class="secsub">X-T4 用 X-Trans IV 版本。原頁有完整設定和範例照片。</p><ul class="links"><li><a href="https://fujixweekly.com/2022/06/11/fujifilm-x-trans-iv-film-simulation-recipe-reggies-portra/" target="_blank" rel="noopener"><span class="lt"><b>Reggie&#x27;s Portra</b><em>Classic Chrome</em></span><span class="ld">目前人氣第一，什麼都能拍</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://fujixweekly.com/2020/05/27/my-fujifilm-x100v-kodachrome-64-film-simulation-recipe/" target="_blank" rel="noopener"><span class="lt"><b>Kodachrome 64</b><em>Classic Chrome</em></span><span class="ld">長年人氣第一，紅黃飽和</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://fujixweekly.com/2020/12/30/fujifilm-x100v-film-simulation-recipe-kodak-portra-400-v2/" target="_blank" rel="noopener"><span class="lt"><b>Kodak Portra 400 v2</b><em>Classic Chrome</em></span><span class="ld">柔和低反差，適合人像</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://fujixweekly.com/2023/04/25/getting-a-wes-anderson-look-from-your-fujifilm-camera-4-new-film-simulation-recipes/" target="_blank" rel="noopener"><span class="lt"><b>Vibrant Arizona</b><em>Classic Chrome</em></span><span class="ld">明亮溫暖，像魏斯安德森</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://fujixweekly.com/2022/08/04/fujifilm-x-e4-x-trans-iv-film-simulation-recipe-pacific-blues/" target="_blank" rel="noopener"><span class="lt"><b>Pacific Blues</b><em>Classic Negative</em></span><span class="ld">偏暖，藍綠色很亮，拍海邊</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://fujixweekly.com/2020/06/18/fujifilm-x100v-film-simulation-recipe-kodak-tri-x-400/" target="_blank" rel="noopener"><span class="lt"><b>Kodak Tri-X 400</b><em>Acros</em></span><span class="ld">顆粒感黑白</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li></ul></section><section class="sec" id="s04"><div class="sechead"><span class="num">04</span><h2>簡報數據來源<span class="dot">.</span></h2></div><p class="secsub">比較表裡的數字從這裡來。</p><ul class="links"><li><a href="https://cined.com/?p=212999" target="_blank" rel="noopener"><span class="lt"><b>a7 IV 實驗室測試</b><em>CineD</em></span><span class="ld">全片幅 4K 果凍效應 26.8ms</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.dpreview.com/articles/7035344801/sony-a7c-ii-vs-a7cr-what-are-they-and-how-do-they-compare/" target="_blank" rel="noopener"><span class="lt"><b>a7C II vs a7CR</b><em>DPReview</em></span><span class="ld">兩台的 4K 60p 裁切和果凍效應</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://www.onion-net.com.tw/news_detail/dji-osmo-pocket-4" target="_blank" rel="noopener"><span class="lt"><b>DJI Pocket 4 規格與台灣售價</b><em>洋蔥網通</em></span><span class="ld">Pocket 4 套裝內容和完整規格</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li><li><a href="https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/" target="_blank" rel="noopener"><span class="lt"><b>YouTube 全 AI 音樂政策</b><em>YouTube 官方</em></span><span class="ld">全 AI 歌曲不分訂閱收入、歌聲偵測工具</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li></ul></section>
+</main>
+<footer><div class="wrap">南臺｜自媒體與影像課　2026.12　連結皆為外部網站，內容以原網站為準。</div></footer>
+</body>
+</html>
